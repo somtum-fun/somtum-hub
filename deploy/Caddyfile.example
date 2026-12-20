@@ -1,0 +1,13 @@
+hub.somtum.fun {
+	encode zstd gzip
+	root * /srv/hub
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Frame-Options "DENY"
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+	}
+	@html path / /index.html /app.js /style.css
+	header @html Cache-Control "no-cache"
+	file_server
+}
