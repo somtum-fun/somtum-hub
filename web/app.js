@@ -1,12 +1,12 @@
-/* Somtum.fun Hub — links to somtum.fun sites, tools and repos */
+/* Somtum.fun Hub — links to live somtum.fun sites, tools and repos */
 "use strict";
 
 (function () {
   var isDev = (location.hostname || "").indexOf("blueskychan.dev") !== -1;
   var DOMAIN = isDev ? "blueskychan.dev" : "somtum.fun";
 
-  function site(sub) {
-    return "https://" + sub + "." + DOMAIN;
+  function site(sub, path) {
+    return "https://" + sub + "." + DOMAIN + (path || "");
   }
 
   var SECTIONS = [
@@ -38,12 +38,12 @@
         },
         {
           name: "Downloads",
-          host: "dl." + DOMAIN,
-          url: site("dl"),
+          host: "osu." + DOMAIN + "/home/download",
+          url: site("osu", "/home/download"),
           badge: "Clients",
           icon: "download",
           tone: "sky",
-          desc: "Builds for TumThai, TumThai!Next, Somtum Client (Stable), Legacy and Patcher.",
+          desc: "Download TumThai, TumThai!Next, Somtum Client (Stable), Legacy and Patcher.",
           tags: "download tumthai stable legacy client installer",
         },
         {
@@ -71,7 +71,7 @@
           badge: "PP",
           icon: "science",
           tone: "pink",
-          desc: "Compare live PP, upcoming confirmed reworks and community PRs with a score calculator.",
+          desc: "Compare live PP, upcoming confirmed reworks and community PRs with charts and score calculator.",
           tags: "pp rework plara calculator leaderboard preview pr",
         },
         {
@@ -100,7 +100,7 @@
       id: "community",
       title: "Beatmaps & Community",
       icon: "library_music",
-      sub: "Nomination, Loved voting, beatmap mirror and Discord",
+      sub: "Beatmap nomination and Discord",
       items: [
         {
           name: "Beatmap Nominators",
@@ -113,26 +113,6 @@
           tags: "bn qat nominators ranking beatmaps",
         },
         {
-          name: "Project Loved",
-          host: "loved.somtum.fun",
-          url: "https://loved.somtum.fun",
-          badge: "Loved",
-          icon: "favorite",
-          tone: "pink",
-          desc: "Community voting for Somtum Project Loved beatmapsets.",
-          tags: "loved project vote beatmaps",
-        },
-        {
-          name: "Beatmap Cache",
-          host: "beatmaps.somtum.fun",
-          url: "https://beatmaps.somtum.fun",
-          badge: "Mirror",
-          icon: "cloud_download",
-          tone: "sky",
-          desc: "Beatmap mirror (.osz) used by Somtum clients and osu!direct.",
-          tags: "beatmaps mirror osz direct cache",
-        },
-        {
           name: "Discord Server",
           host: "discord.gg/U6Ztb3mRyz",
           url: "https://discord.gg/U6Ztb3mRyz",
@@ -141,16 +121,6 @@
           tone: "teal",
           desc: "Announcements, score feed, support, mapping and community chat.",
           tags: "discord chat community support",
-        },
-        {
-          name: "Supporter",
-          host: "payment.somtum.fun",
-          url: "https://payment.somtum.fun",
-          badge: "Support",
-          icon: "volunteer_activism",
-          tone: "amber",
-          desc: "Support server hosting and unlock supporter features.",
-          tags: "supporter donate payment store",
         },
       ],
     },
